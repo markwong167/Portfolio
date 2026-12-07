@@ -28,7 +28,7 @@ export const JosekiOpening = () => {
       aria-label='My career as a joseki on a Go board'
       className='grid w-full gap-4 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-6'
     >
-      <div className='overflow-hidden rounded-lg border-[1.5px] border-[#1f1f1f] bg-[#e8e2d2] text-[#1f1f1f]'>
+      <div className='overflow-hidden rounded-lg border-[1.5px] border-[#1f1f1f] joseki-wood text-[#1f1f1f]'>
         <div className='flex flex-col lg:flex-row'>
           <div className='order-2 mx-auto w-full max-w-[620px] lg:order-1 lg:mx-0 lg:w-[62%] lg:max-w-[620px] lg:flex-none'>
             <JosekiBoard active={active} onPreview={setHot} onPin={(id) => { setHot(null); setPinned(id); }} />

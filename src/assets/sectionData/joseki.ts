@@ -232,6 +232,7 @@ export const stagePoint = (u: number, v: number) => ({
  * Pointer routes from a stone down to the bubble, in grid units. "B" is the
  * bottom of the stage, where the bubble starts. Each route threads between the
  * other stones (diagonals pass through the gaps), so it never crosses one.
+ * About me (the enclosure) has no pointer line.
  */
 type RoutePoint = [number, number | "B"];
 export const ROUTES: { step: number; pts: RoutePoint[] }[] = [
@@ -243,8 +244,6 @@ export const ROUTES: { step: number; pts: RoutePoint[] }[] = [
   { step: 6, pts: [[5, 3], [6, 4], [6, "B"]] },
   { step: 7, pts: [[3, 5], [3, "B"]] },
   { step: 8, pts: [[2, 4], [2, "B"]] },
-  { step: 0, pts: [[3, 4], [2, 5], [2, "B"]] },
-  { step: 0, pts: [[6, 3], [6, "B"]] },
 ];
 
 export const routePoints = (pts: RoutePoint[]) =>
