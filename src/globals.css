@@ -85,6 +85,66 @@
 }
 
 @layer components {
+  /* Rolling-text button used in the Go-board bubble: the label slides up to reveal the hover text */
+  .joseki-roll {
+    display: inline-block;
+    height: 44px;
+    overflow: hidden;
+    padding: 0 18px;
+    border: 1.5px solid #1f1f1f;
+    border-radius: 22px;
+    background: #fff;
+    color: #1f1f1f;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .joseki-roll-inner {
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .joseki-roll-inner > span {
+    display: block;
+    height: 41px;
+    line-height: 41px;
+    white-space: nowrap;
+  }
+  .joseki-roll:hover,
+  .joseki-roll:focus-visible,
+  .joseki-roll:active {
+    background: #1f1f1f;
+    color: #fff;
+  }
+  .joseki-roll:hover .joseki-roll-inner,
+  .joseki-roll:focus-visible .joseki-roll-inner,
+  .joseki-roll:active .joseki-roll-inner {
+    transform: translateY(-41px);
+  }
+  .joseki-roll:focus-visible {
+    outline: 3px solid #1d4ed8;
+    outline-offset: 2px;
+  }
+  /* green = call to action (the "Your company" step) */
+  .joseki-roll--go {
+    background: #15803d;
+    border-color: #15803d;
+    color: #fff;
+  }
+  .joseki-roll--go:hover,
+  .joseki-roll--go:focus-visible,
+  .joseki-roll--go:active {
+    background: #166534;
+    border-color: #166534;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .joseki-roll,
+    .joseki-roll-inner {
+      transition: none;
+    }
+  }
+
   #root {
     min-height: 100vh;
     display: flex;
