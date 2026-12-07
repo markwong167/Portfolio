@@ -108,7 +108,7 @@ export const JosekiBubble = ({ step, onPrev, onNext }: Props) => {
             >
               <span className='joseki-roll-inner'>
                 <span>{step.cta.label}</span>
-                <span>{step.cta.hoverLabel}</span>
+                <span aria-hidden='true' data-text={step.cta.hoverLabel} />
               </span>
             </CtaLink>
           )}

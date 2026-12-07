@@ -51,6 +51,10 @@ const rowTone = (step: JosekiStep, on: boolean) => {
     : "bg-blue-100 dark:bg-blue-900/40";
 };
 
+// the highlighted row has a tinted background, so its small text needs to be darker
+const rowMuted = (on: boolean) =>
+  on ? "text-slate-700 dark:text-slate-200" : "text-muted-foreground";
+
 export const JosekiTimeline = ({ active, pinned, onPreview, onPin }: Props) => {
   const [open, setOpen] = useState(false);
   return (
@@ -110,7 +114,7 @@ export const JosekiTimeline = ({ active, pinned, onPreview, onPin }: Props) => {
             >
               <Logo step={s} size={38} />
               <span className='min-w-0'>
-                <span className='block font-mono text-[11px] text-muted-foreground'>{s.date}</span>
+                <span className={`block font-mono text-[11px] ${rowMuted(active === s.id)}`}>{s.date}</span>
                 <span
                   className={`block text-sm font-semibold leading-tight ${
                     s.tone === "ghost" ? "text-[#15803d] dark:text-green-400" : ""
@@ -118,7 +122,7 @@ export const JosekiTimeline = ({ active, pinned, onPreview, onPin }: Props) => {
                 >
                   {s.timelineName ?? s.name}
                 </span>
-                <span className='block text-xs leading-snug text-muted-foreground'>
+                <span className={`block text-xs leading-snug ${rowMuted(active === s.id)}`}>
                   {s.kind === "step" ? s.roleShort : s.role}
                 </span>
               </span>

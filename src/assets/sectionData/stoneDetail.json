@@ -1,126 +1,4 @@
 {
-  "seneca-polytechnic": {
-    "title": "Honours Bachelor of Technology, Software Development",
-    "meta": "Seneca Polytechnic · September 2025 – August 2027 (expected) · 3.9 GPA since returning",
-    "sections": [
-      {
-        "heading": "Why I went back",
-        "blocks": [
-          {
-            "p": "After my contract at Leago ended, the tech job market tightened. I reached out to people I trusted for advice, and a contact at RBC made a case I couldn't ignore: a bachelor's degree would open doors that experience alone wasn't opening."
-          },
-          {
-            "p": "After talking it through with others, I decided to go back, to deepen my skills and to get hands-on experience through co-op."
-          }
-        ]
-      },
-      {
-        "heading": "Capstone: CondoLedger",
-        "blocks": [
-          {
-            "p": "Seneca's capstone is a real build that spans multiple semesters. I lead a team of four: the idea is mine, and I'm the most experienced developer on the team. It picks up where CondoLogger left off, rebuilt on modern standards and infrastructure that can scale quickly and easily."
-          },
-          {
-            "p": "It started closer to construction, as a post-construction condo data system. After consulting former condo board presidents, we pivoted to what boards actually need: managing their building's assets."
-          },
-          {
-            "p": "CondoLedger tracks a condo's assets and the work done on them. The property manager submits repair requests, and a $5,000 threshold decides what happens next. Larger work, such as major repairs and capital investments, goes to a board vote, with roles for the chair, treasurer, secretary, and members. Emergency repairs can't wait for a vote, so they go ahead right away, the whole board is informed, and they sit at the top of the audit. Smaller work, such as routine maintenance, minor repairs, and petty cash from a float, stays with the property manager, but it's still tracked, with auditing coming next."
-          },
-          {
-            "p": "The stack: Next.js and TypeScript on the front end, styled with Tailwind and ShadCN; a Python FastAPI back end; a Neon database; a pnpm and Turborepo monorepo; deployed on Vercel."
-          }
-        ]
-      },
-      {
-        "heading": "Rethinking Too Good To Go",
-        "blocks": [
-          {
-            "p": "For my human-computer interaction course, my team studied Too Good To Go, the app for buying surplus food from stores and restaurants. We focused on one frustrating gap: people who sometimes can't complete a purchase and get their food within the pickup window."
-          },
-          {
-            "p": "Our redesign reworked how the app's mobile web menu works, putting its core purpose, buying surplus food, front and center. The path to a purchase became easier to find and easier to follow."
-          },
-          {
-            "p": "I emphasized these changes because of how much impact they deliver for how little effort. Having built and maintained front ends myself, I know they're the kind of change a junior developer could ship."
-          }
-        ]
-      }
-    ]
-  },
-  "seneca-college": {
-    "title": "Computer Programming and Analysis",
-    "meta": "Seneca College · Advanced Diploma · September 2015 – August 2018",
-    "sections": [
-      {
-        "heading": "Why programming",
-        "blocks": [
-          {
-            "p": "What I wanted from a career was the power to change things for the better, doing work that fit what I already loved."
-          },
-          {
-            "p": "I loved Go. I loved chess. Most of all I loved deep analysis: sitting with a hard problem, reading it out move by move, and finding the line that solves it. Programming was where all of that met, so I enrolled in Seneca's Computer Programming and Analysis program."
-          }
-        ]
-      },
-      {
-        "heading": "What I learned",
-        "blocks": [
-          {
-            "p": "The program gave me a solid base in programming fundamentals and a lot of time with data. I spent much of those three years on database design and SQL, learning how information is structured, stored, and moved through a business system."
-          },
-          {
-            "p": "Most of the coursework ran on the Microsoft stack. I built web applications with .NET and ASP.NET MVC 5, back before .NET had embraced front-end frameworks like React."
-          }
-        ]
-      },
-      {
-        "heading": "Going deep on data warehousing",
-        "blocks": [
-          {
-            "p": "The project I got the most out of was a data warehouse I built on Microsoft SQL Server and Microsoft Business Intelligence. I took the data from a mock point-of-sale system and modelled it as a star schema, separating the transactions from the dimensions used to slice them, so the data could answer business questions instead of just storing them."
-          }
-        ]
-      },
-      {
-        "heading": "The people who shaped it",
-        "blocks": [
-          {
-            "p": "Three professors stood out. Patrick Crawford taught me the basics of HTML, CSS, and JavaScript, and he was relaxed and easy to learn from. Ron Tarr taught me data warehousing, and Nebojša \"Čonta\" Čonkić taught me database administration. To his students he was Professor Čonta; to a generation of Yugoslav music fans, he's the lead singer of the punk band Pekinška Patka."
-          },
-          {
-            "p": "After graduation, finding work pulled me into web development, so I never went as deep into databases as Ron and Čonta prepared me to. Patrick's classes turned out to be the foundation for most of what I've built since."
-          }
-        ]
-      },
-      {
-        "heading": "Outside the classroom",
-        "blocks": [
-          {
-            "p": "I spent a lot of my student years at hackathons, where the goal is a working demo, not a perfect architecture:"
-          },
-          {
-            "ul": [
-              "**Hacking Health:** Here for You, an iPhone app that lets support workers raise an alarm when they're in danger.",
-              "**Fishackathon:** a barebones demo for tracking rogue fishing operations.",
-              "**BlockHack (Bitcoin Bay):** a proof-of-concept point-of-sale system for pizza party logistics.",
-              "**Hackathon of Useless Things:** a working rain-detecting poncho. I built its web UI."
-            ]
-          }
-        ]
-      },
-      {
-        "heading": "What it set me up for",
-        "blocks": [
-          {
-            "p": "Seneca taught me how enterprise systems are put together: layered, structured, and built to last. Hackathons gave me a taste of building fast. What I still had to learn was how to get scrappy for real: start from a blank folder and ship something a paying client depends on."
-          },
-          {
-            "p": "I learned that part next, on my first paid project."
-          }
-        ]
-      }
-    ]
-  },
   "green-party-of-ontario": {
     "title": "Green Party of Ontario — Canopy",
     "meta": "Software Developer Co-op · Toronto · May – August 2026 · WordPress Multisite, PHP, TypeScript, HTML, CSS, Tailwind CSS",
@@ -329,7 +207,8 @@
           {
             "p": "US Chess partnered with Leago to replace its decades-old, disconnected ratings systems with one platform. Tournament directors upload and manage their tournaments there, and players and parents check ratings and top player lists. Building it was a team effort; my part was the forms, tables, and hooks behind it, especially tournament submission."
           }
-        ]
+        ],
+        "media": "us-chess"
       },
       {
         "heading": "The demo",
@@ -429,6 +308,128 @@
         "blocks": [
           {
             "p": "Owning the front end of a product that real buyers signed real contracts on, across more than 200 projects, taught me to build for reliability first. Working against a back end I couldn't change taught me to make the front end defensive: to expect messy data and translate it carefully."
+          }
+        ]
+      }
+    ]
+  },
+  "seneca-polytechnic-diploma": {
+    "title": "Computer Programming and Analysis",
+    "meta": "Seneca Polytechnic · Advanced Diploma · September 2015 – August 2018",
+    "sections": [
+      {
+        "heading": "Why programming",
+        "blocks": [
+          {
+            "p": "What I wanted from a career was the power to change things for the better, doing work that fit what I already loved."
+          },
+          {
+            "p": "I loved Go. I loved chess. Most of all I loved deep analysis: sitting with a hard problem, reading it out move by move, and finding the line that solves it. Programming was where all of that met, so I enrolled in Seneca's Computer Programming and Analysis program."
+          }
+        ]
+      },
+      {
+        "heading": "What I learned",
+        "blocks": [
+          {
+            "p": "The program gave me a solid base in programming fundamentals and a lot of time with data. I spent much of those three years on database design and SQL, learning how information is structured, stored, and moved through a business system."
+          },
+          {
+            "p": "Most of the coursework ran on the Microsoft stack. I built web applications with .NET and ASP.NET MVC 5, back before .NET had embraced front-end frameworks like React."
+          }
+        ]
+      },
+      {
+        "heading": "Going deep on data warehousing",
+        "blocks": [
+          {
+            "p": "The project I got the most out of was a data warehouse I built on Microsoft SQL Server and Microsoft Business Intelligence. I took the data from a mock point-of-sale system and modelled it as a star schema, separating the transactions from the dimensions used to slice them, so the data could answer business questions instead of just storing them."
+          }
+        ]
+      },
+      {
+        "heading": "The people who shaped it",
+        "blocks": [
+          {
+            "p": "Three professors stood out. Patrick Crawford taught me the basics of HTML, CSS, and JavaScript, and he was relaxed and easy to learn from. Ron Tarr taught me data warehousing, and Nebojša \"Čonta\" Čonkić taught me database administration. To his students he was Professor Čonta; to a generation of Yugoslav music fans, he's the lead singer of the punk band Pekinška Patka."
+          },
+          {
+            "p": "After graduation, finding work pulled me into web development, so I never went as deep into databases as Ron and Čonta prepared me to. Patrick's classes turned out to be the foundation for most of what I've built since."
+          }
+        ]
+      },
+      {
+        "heading": "Outside the classroom",
+        "blocks": [
+          {
+            "p": "I spent a lot of my student years at hackathons, where the goal is a working demo, not a perfect architecture:"
+          },
+          {
+            "ul": [
+              "**Hacking Health:** Here for You, an iPhone app that lets support workers raise an alarm when they're in danger.",
+              "**Fishackathon:** a barebones demo for tracking rogue fishing operations.",
+              "**BlockHack (Bitcoin Bay):** a proof-of-concept point-of-sale system for pizza party logistics.",
+              "**Hackathon of Useless Things:** a working rain-detecting poncho. I built its web UI."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "What it set me up for",
+        "blocks": [
+          {
+            "p": "Seneca taught me how enterprise systems are put together: layered, structured, and built to last. Hackathons gave me a taste of building fast. What I still had to learn was how to get scrappy for real: start from a blank folder and ship something a paying client depends on."
+          },
+          {
+            "p": "I learned that part next, on my first paid project."
+          }
+        ]
+      }
+    ]
+  },
+  "seneca-polytechnic-bachelors": {
+    "title": "Honours Bachelor of Technology, Software Development",
+    "meta": "Seneca Polytechnic · September 2025 – August 2027 (expected) · 3.9 GPA since returning",
+    "sections": [
+      {
+        "heading": "Why I went back",
+        "blocks": [
+          {
+            "p": "After my contract at Leago ended, the tech job market tightened. I reached out to people I trusted for advice, and a contact at RBC made a case I couldn't ignore: a bachelor's degree would open doors that experience alone wasn't opening."
+          },
+          {
+            "p": "After talking it through with others, I decided to go back, to deepen my skills and to get hands-on experience through co-op."
+          }
+        ]
+      },
+      {
+        "heading": "Capstone: CondoLedger",
+        "blocks": [
+          {
+            "p": "Seneca's capstone is a real build that spans multiple semesters. I lead a team of four: the idea is mine, and I'm the most experienced developer on the team. It picks up where CondoLogger left off, rebuilt on modern standards and infrastructure that can scale quickly and easily."
+          },
+          {
+            "p": "It started closer to construction, as a post-construction condo data system. After consulting former condo board presidents, we pivoted to what boards actually need: managing their building's assets."
+          },
+          {
+            "p": "CondoLedger tracks a condo's assets and the work done on them. The property manager submits repair requests, and a $5,000 threshold decides what happens next. Larger work, such as major repairs and capital investments, goes to a board vote, with roles for the chair, treasurer, secretary, and members. Emergency repairs can't wait for a vote, so they go ahead right away, the whole board is informed, and they sit at the top of the audit. Smaller work, such as routine maintenance, minor repairs, and petty cash from a float, stays with the property manager, but it's still tracked, with auditing coming next."
+          },
+          {
+            "p": "The stack: Next.js and TypeScript on the front end, styled with Tailwind and ShadCN; a Python FastAPI back end; a Neon database; a pnpm and Turborepo monorepo; deployed on Vercel."
+          }
+        ]
+      },
+      {
+        "heading": "Rethinking Too Good To Go",
+        "blocks": [
+          {
+            "p": "For my human-computer interaction course, my team studied Too Good To Go, the app for buying surplus food from stores and restaurants. We focused on one frustrating gap: people who sometimes can't complete a purchase and get their food within the pickup window."
+          },
+          {
+            "p": "Our redesign reworked how the app's mobile web menu works, putting its core purpose, buying surplus food, front and center. The path to a purchase became easier to find and easier to follow."
+          },
+          {
+            "p": "I emphasized these changes because of how much impact they deliver for how little effort. Having built and maintained front ends myself, I know they're the kind of change a junior developer could ship."
           }
         ]
       }

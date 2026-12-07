@@ -137,14 +137,14 @@ export const StonePage = ({ page }: { page: StonePageData }) => {
       <nav aria-label='More moves' className='flex flex-wrap justify-between gap-4 text-lg'>
         {prev ? (
           <Link href={`/work/${prev.slug}/`} className='flex items-center gap-2 hover:underline'>
-            <ArrowLeft size={20} /> {prev.name}
+            <ArrowLeft size={20} /> {prev.navName}
           </Link>
         ) : (
           <span />
         )}
         {next ? (
           <Link href={`/work/${next.slug}/`} className='flex items-center gap-2 hover:underline'>
-            {next.name} <ArrowRight size={20} />
+            {next.navName} <ArrowRight size={20} />
           </Link>
         ) : (
           <Link href='/#intro' className='flex items-center gap-2 hover:underline'>

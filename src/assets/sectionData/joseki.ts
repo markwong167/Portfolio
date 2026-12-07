@@ -58,11 +58,13 @@ export const heading = "My life is like a game of Go";
 export const subheading =
   "Over the years I’ve worked on my skills and on how I work with people, the same way I work on my Go. At every step I reflect, try to see things from the other person’s side, and ask what would serve them best.";
 
+// The accessible name starts with the visible label ("Read more") so voice
+// control works, then says which step it opens.
 const writeUp = (name: string, slug: string) => ({
   label: "Read more",
   hoverLabel: "Open write-up →",
   href: `/work/${slug}/`,
-  aria: `Read the full write-up: ${name}`,
+  aria: `Read more: ${name}`,
 });
 
 export const steps: JosekiStep[] = [
@@ -85,15 +87,15 @@ export const steps: JosekiStep[] = [
     u: 4,
     v: 4,
     tone: "white",
-    name: "Seneca College",
+    name: "Seneca Polytechnic",
     role: "Advanced Diploma, Computer Programming and Analysis · Sept 2015 – Aug 2018",
     roleShort: "Advanced Diploma · 2015–2018",
     date: "2015–2018",
     stepLabel: "Move 1 of 7",
     blurb:
       "The first move. I came to programming for the same reason I love Go and chess: deep analysis of hard problems. Three years of fundamentals, databases, SQL, and the Microsoft enterprise stack, including a deep dive into data warehousing.",
-    logo: "SC",
-    cta: writeUp("Seneca College", "seneca-college"),
+    logo: "SP",
+    cta: writeUp("Seneca Polytechnic, Advanced Diploma", "seneca-polytechnic-diploma"),
   },
   {
     id: 2,
@@ -173,7 +175,7 @@ export const steps: JosekiStep[] = [
     blurb:
       "I went back to school to deepen my skills and get hands-on co-op experience, and I’ve held a 3.9 GPA since returning. I’m leading a four-person capstone team building CondoLedger, a modern successor to CondoLogger.",
     logo: "SP",
-    cta: writeUp("Seneca Polytechnic", "seneca-polytechnic"),
+    cta: writeUp("Seneca Polytechnic, Honours Bachelor of Technology", "seneca-polytechnic-bachelors"),
   },
   {
     id: 7,

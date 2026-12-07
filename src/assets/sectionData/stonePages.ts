@@ -30,8 +30,10 @@ export type StonePage = {
   slug: string;
   /** the stone's number on the board (1-7) */
   stepId: number;
-  /** short name used in the sidebar and in "previous / next" links */
+  /** the organisation, as shown on the board */
   name: string;
+  /** name used in "previous / next" links and the phone menu (tells the two Seneca stones apart) */
+  navName: string;
   icon: LucideIcon;
   title: string;
   /** one line under the title: place, role, dates, tech */
@@ -42,37 +44,54 @@ export type StonePage = {
   sections: PageSection[];
 };
 
+/** Images and websites a section can pull in by key (set as "media" in stoneDetail.json). */
+type Media = { image: StaticImageData; imageAlt: string; links: PageLink[] };
+
 type Detail = {
   title: string;
   meta: string;
-  sections: { heading: string; blocks: Block[] }[];
+  sections: { heading: string; blocks: Block[]; media?: string }[];
 };
 const detail = detailJson as Record<string, Detail>;
-
-const fromDetail = (slug: string): Pick<StonePage, "title" | "meta" | "sections"> => ({
-  title: detail[slug].title,
-  meta: detail[slug].meta,
-  sections: detail[slug].sections,
-});
 
 const link = (l: { linkText: string; link?: string }): PageLink => ({
   text: l.linkText,
   href: l.link ?? "#",
 });
 
+const media: Record<string, Media> = {
+  "us-chess": {
+    image: sectionData.usChess.image,
+    imageAlt: "The US Chess ratings platform",
+    links: sectionData.usChess.links.map(link),
+  },
+};
+
+const fromDetail = (slug: string): Pick<StonePage, "title" | "meta" | "sections"> => ({
+  title: detail[slug].title,
+  meta: detail[slug].meta,
+  sections: detail[slug].sections.map(({ media: key, ...sec }) =>
+    key
+      ? { ...sec, image: media[key].image, imageAlt: media[key].imageAlt, links: media[key].links }
+      : sec
+  ),
+});
+
 export const stonePages: StonePage[] = [
   {
-    slug: "seneca-college",
+    slug: "seneca-polytechnic-diploma",
     stepId: 1,
-    name: "Seneca College",
+    name: "Seneca Polytechnic",
+    navName: "Seneca Polytechnic (Diploma)",
     icon: GraduationCap,
-    ...fromDetail("seneca-college"),
+    ...fromDetail("seneca-polytechnic-diploma"),
     links: [{ text: "senecapolytechnic.ca", href: "https://www.senecapolytechnic.ca" }],
   },
   {
     slug: "condologger",
     stepId: 2,
     name: "CondoLogger",
+    navName: "CondoLogger",
     icon: ClipboardList,
     ...fromDetail("condologger"),
     links: [],
@@ -81,6 +100,7 @@ export const stonePages: StonePage[] = [
     slug: "aifounded",
     stepId: 3,
     name: "AIFounded",
+    navName: "AIFounded",
     icon: ChartBar,
     ...fromDetail("aifounded"),
     image: sectionData.aiFounded.image,
@@ -91,6 +111,7 @@ export const stonePages: StonePage[] = [
     slug: "builder-lynx",
     stepId: 4,
     name: "Builder Lynx",
+    navName: "Builder Lynx",
     icon: Building2,
     ...fromDetail("builder-lynx"),
     image: sectionData.builderLynx.image,
@@ -101,35 +122,27 @@ export const stonePages: StonePage[] = [
     slug: "leago",
     stepId: 5,
     name: "Leago",
+    navName: "Leago",
     icon: Swords,
     ...fromDetail("leago"),
     image: sectionData.leago.image,
     imageAlt: "Leago.gg",
     links: sectionData.leago.links.map(link),
-    // the US Chess section shows the platform and links to it
-    sections: detail["leago"].sections.map((sec) =>
-      sec.heading === "US Chess"
-        ? {
-            ...sec,
-            image: sectionData.usChess.image,
-            imageAlt: "The US Chess ratings platform",
-            links: sectionData.usChess.links.map(link),
-          }
-        : sec
-    ),
   },
   {
-    slug: "seneca-polytechnic",
+    slug: "seneca-polytechnic-bachelors",
     stepId: 6,
     name: "Seneca Polytechnic",
+    navName: "Seneca Polytechnic (Bachelor's)",
     icon: GraduationCap,
-    ...fromDetail("seneca-polytechnic"),
+    ...fromDetail("seneca-polytechnic-bachelors"),
     links: [{ text: "senecapolytechnic.ca", href: "https://www.senecapolytechnic.ca" }],
   },
   {
     slug: "green-party-of-ontario",
     stepId: 7,
     name: "Green Party of Ontario",
+    navName: "Green Party of Ontario",
     icon: Trees,
     ...fromDetail("green-party-of-ontario"),
     image: sectionData.greenParty.image,

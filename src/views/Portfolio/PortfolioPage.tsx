@@ -9,7 +9,7 @@ export const PortfolioPage = () => {
   const isMobile = useIsMobile();
   return (
     <div className="flex w-full flex-col items-center gap-6 mb-6">
-      <div className="w-full max-w-[1400px] px-1 lg:px-6">
+      <div className="w-full max-w-[1680px] px-1 lg:px-6">
         <JosekiOpening />
       </div>
       <div

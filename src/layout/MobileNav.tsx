@@ -7,6 +7,7 @@ import { Menu as MenuIcon } from "lucide-react";
 import { NavItem } from "./Header";
 import { useRouter } from "next/navigation";
 import { Sun, Moon } from "lucide-react";
+import { stonePages } from "../assets/sectionData/stonePages";
 export default function MobileNav({
   navItems,
   currentTheme,
@@ -39,7 +40,7 @@ export default function MobileNav({
 
       {/* isMobile is already caught in parent */}
       <SheetContent side='top'>
-        <div className='flex flex-col items-start w-full h-screen mt-20 gap-10'>
+        <div className='flex flex-col items-start w-full max-h-[calc(100svh-5rem)] overflow-y-auto mt-20 gap-10 pb-8'>
           {navItems.map((item) => (
             <Button
               key={item.id}
@@ -60,6 +61,24 @@ export default function MobileNav({
               {item.mobileName}
             </Button>
           ))}
+          <div className='ml-4 flex flex-col items-start gap-1 w-full'>
+            <p className='text-sm font-semibold text-muted-foreground'>
+              The story
+            </p>
+            {stonePages.map((page) => (
+              <Button
+                key={page.slug}
+                variant='ghost'
+                className='justify-start h-11 px-2 text-base'
+                onClick={() => {
+                  setOpen(false);
+                  router.push(`/work/${page.slug}/`);
+                }}
+              >
+                {page.stepId}. {page.navName}
+              </Button>
+            ))}
+          </div>
           <button
             aria-label='Toggle Theme'
             onClick={toggleTheme}

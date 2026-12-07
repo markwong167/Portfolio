@@ -34,7 +34,7 @@ export const JosekiOpening = () => {
     >
       <div className='overflow-hidden rounded-lg border-[1.5px] border-[#1f1f1f] joseki-wood text-[#1f1f1f]'>
         <div className='flex flex-col lg:flex-row'>
-          <div className='order-2 mx-auto w-full max-w-[620px] lg:order-1 lg:mx-0 lg:w-[62%] lg:max-w-[620px] lg:flex-none'>
+          <div className='order-2 mx-auto w-full max-w-[620px] lg:order-1 lg:mx-0 lg:min-w-[380px] lg:w-[min(62%,calc((100svh-21rem)*1.13))] lg:max-w-none lg:flex-none'>
             <JosekiBoard active={active} pinned={pinned} onPreview={setHot} onPin={pin} />
           </div>
           <div className='relative z-10 order-1 p-3 sm:p-4 lg:order-2 lg:flex-1 lg:p-6'>
