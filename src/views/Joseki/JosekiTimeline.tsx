@@ -6,7 +6,10 @@ import { JosekiStep, steps } from "../../assets/sectionData/joseki";
 import { toneClasses } from "./JosekiBoard";
 
 type Props = {
+  /** what the bubble shows right now (preview or pinned) */
   active: number;
+  /** the step the visitor clicked */
+  pinned: number;
   onPreview: (id: number | null) => void;
   onPin: (id: number) => void;
 };
@@ -29,7 +32,11 @@ const Logo = ({ step, size }: { step: JosekiStep; size: number }) => {
       </span>
       <span
         aria-hidden='true'
-        className={`absolute -left-1.5 -top-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-full border-[1.5px] text-[10px] font-bold ${toneClasses[step.tone]}`}
+        className={`absolute -left-1.5 -top-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-full border-[1.5px] text-[10px] font-bold ${toneClasses[step.tone]} ${
+          ghost
+            ? 'dark:border-green-400 dark:bg-green-500/40 dark:text-green-100'
+            : 'dark:border-white'
+        }`}
       >
         {step.kind === "about" ? "" : step.id}
       </span>
@@ -44,7 +51,7 @@ const rowTone = (step: JosekiStep, on: boolean) => {
     : "bg-blue-100 dark:bg-blue-900/40";
 };
 
-export const JosekiTimeline = ({ active, onPreview, onPin }: Props) => {
+export const JosekiTimeline = ({ active, pinned, onPreview, onPin }: Props) => {
   const [open, setOpen] = useState(false);
   return (
     <aside
@@ -74,7 +81,7 @@ export const JosekiTimeline = ({ active, onPreview, onPin }: Props) => {
                 type='button'
                 title={`${s.timelineName ?? s.name} · ${s.date}`}
                 aria-label={`${s.timelineName ?? s.name}, ${s.date}`}
-                aria-pressed={active === s.id}
+                aria-pressed={pinned === s.id}
                 onClick={() => onPin(s.id)}
                 className={`rounded-lg p-1 ${rowTone(s, active === s.id)}`}
               >
@@ -93,7 +100,7 @@ export const JosekiTimeline = ({ active, onPreview, onPin }: Props) => {
           <li key={s.id} className='border-b border-border last:border-b-0'>
             <button
               type='button'
-              aria-pressed={active === s.id}
+              aria-pressed={pinned === s.id}
               onMouseEnter={() => onPreview(s.id)}
               onMouseLeave={() => onPreview(null)}
               onFocus={() => onPreview(s.id)}

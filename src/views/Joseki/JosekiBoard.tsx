@@ -61,16 +61,22 @@ const ring = (on: boolean, color: string) =>
     : "1px 3px 5px rgba(0,0,0,.45)";
 
 type Props = {
+  /** what the bubble shows right now: hover/focus preview, else the pinned step */
   active: number;
+  /** the step the visitor clicked; this is what the buttons report as pressed */
+  pinned: number;
   onPreview: (id: number | null) => void;
   onPin: (id: number) => void;
 };
 
 /** The corner of the board: grid, enclosure, stones 1-7, ghost stone and pointer line. */
-export const JosekiBoard = ({ active, onPreview, onPin }: Props) => {
+// The grid keeps going past the stage on every side; the board panel clips it,
+// so it never stops in a hard line behind the title card or the bubble.
+const GRID_LINES = 24;
+const GRID_REACH = GRID_LINES * STAGE.cell;
+
+export const JosekiBoard = ({ active, pinned, onPreview, onPin }: Props) => {
   const { w, h, ox, oy, cell } = STAGE;
-  const cols = Math.floor((w - ox) / cell) + 1;
-  const rows = Math.floor((h - oy) / cell) + 1;
   const accent = accentFor(active);
 
   return (
@@ -80,7 +86,7 @@ export const JosekiBoard = ({ active, onPreview, onPin }: Props) => {
     >
       <svg
         viewBox={`0 0 ${w} ${h}`}
-        className='absolute inset-0 h-full w-full'
+        className='pointer-events-none absolute inset-0 h-full w-full overflow-visible'
         aria-hidden='true'
         focusable='false'
       >
@@ -95,39 +101,39 @@ export const JosekiBoard = ({ active, onPreview, onPin }: Props) => {
             <stop offset='0.7' stopColor='#fff' />
             <stop offset='1' stopColor='#fff' stopOpacity='0.4' />
           </radialGradient>
-          <mask id='joseki-mask' maskUnits='userSpaceOnUse' x='0' y='0' width={w} height={h}>
-            <rect width={w} height={h} fill='url(#joseki-fade)' />
+          <mask id='joseki-mask' maskUnits='userSpaceOnUse' x='0' y='0' width={GRID_REACH} height={GRID_REACH}>
+            <rect width={GRID_REACH} height={GRID_REACH} fill='url(#joseki-fade)' />
           </mask>
         </defs>
         <g mask='url(#joseki-mask)' strokeLinecap='square'>
-          {Array.from({ length: cols - 1 }, (_, i) => (
+          {Array.from({ length: GRID_LINES }, (_, i) => (
             <line
               key={`v${i}`}
               x1={ox + (i + 1) * cell}
               x2={ox + (i + 1) * cell}
               y1={oy}
-              y2={h}
+              y2={GRID_REACH}
               stroke={GRID}
               strokeWidth={1.25}
               strokeOpacity={0.8}
               vectorEffect='non-scaling-stroke'
             />
           ))}
-          {Array.from({ length: rows - 1 }, (_, i) => (
+          {Array.from({ length: GRID_LINES }, (_, i) => (
             <line
               key={`h${i}`}
               y1={oy + (i + 1) * cell}
               y2={oy + (i + 1) * cell}
               x1={ox}
-              x2={w}
+              x2={GRID_REACH}
               stroke={GRID}
               strokeWidth={1.25}
               strokeOpacity={0.8}
               vectorEffect='non-scaling-stroke'
             />
           ))}
-          <line x1={ox} x2={ox} y1={oy} y2={h} stroke={EDGE} strokeWidth={3.5} vectorEffect='non-scaling-stroke' />
-          <line x1={ox} x2={w} y1={oy} y2={oy} stroke={EDGE} strokeWidth={3.5} vectorEffect='non-scaling-stroke' />
+          <line x1={ox} x2={ox} y1={oy} y2={GRID_REACH} stroke={EDGE} strokeWidth={3.5} vectorEffect='non-scaling-stroke' />
+          <line x1={ox} x2={GRID_REACH} y1={oy} y2={oy} stroke={EDGE} strokeWidth={3.5} vectorEffect='non-scaling-stroke' />
         </g>
         {ROUTES.map((r, i) => {
           const pts = routePoints(r.pts);
@@ -162,7 +168,7 @@ export const JosekiBoard = ({ active, onPreview, onPin }: Props) => {
             key={`pre${i}`}
             type='button'
             aria-label='Starting enclosure: the board before move 1. Shows About me.'
-            aria-pressed={active === 0}
+            aria-pressed={pinned === 0}
             onMouseEnter={() => onPreview(0)}
             onMouseLeave={() => onPreview(null)}
             onFocus={() => onPreview(0)}
@@ -184,7 +190,7 @@ export const JosekiBoard = ({ active, onPreview, onPin }: Props) => {
               key={s.id}
               type='button'
               aria-label={`Move ${s.id}: ${s.name}. Previews it below; press to pin.`}
-              aria-pressed={on}
+              aria-pressed={pinned === s.id}
               onMouseEnter={() => onPreview(s.id)}
               onMouseLeave={() => onPreview(null)}
               onFocus={() => onPreview(s.id)}
