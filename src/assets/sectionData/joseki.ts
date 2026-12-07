@@ -61,7 +61,7 @@ export const subheading =
   "Over the years I’ve worked on my skills and on how I work with people, the same way I work on my Go. At every step I reflect, try to see things from the other person’s side, and ask what would serve them best.";
 
 const writeUp = (name: string, anchor: string) => ({
-  label: "Read the story",
+  label: "Read more",
   hoverLabel: "Open write-up →",
   href: `#${anchor}`,
   aria: `Read the full write-up: ${name}`,

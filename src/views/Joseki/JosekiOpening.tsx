@@ -33,13 +33,15 @@ export const JosekiOpening = () => {
           <div className='order-2 mx-auto w-full max-w-[620px] lg:order-1 lg:mx-0 lg:w-[62%] lg:max-w-[620px] lg:flex-none'>
             <JosekiBoard active={active} onPreview={setHot} onPin={(id) => { setHot(null); setPinned(id); }} />
           </div>
-          <div className='order-1 p-5 lg:order-2 lg:flex-1 lg:p-8'>
-            <h1 className='text-2xl font-bold leading-[1.12] tracking-tight sm:text-3xl xl:text-4xl'>
-              {heading}
-            </h1>
-            <p className='mt-3 max-w-[34rem] text-sm leading-relaxed text-[#2b2a27] sm:text-base'>
-              {subheading}
-            </p>
+          <div className='order-1 p-3 sm:p-4 lg:order-2 lg:flex-1 lg:p-6'>
+            <div className='rounded-xl border-[1.5px] border-[#1f1f1f] bg-white p-4 shadow-[3px_3px_0_rgba(31,31,31,.18)] sm:p-5 lg:p-6'>
+              <h1 className='text-2xl font-bold leading-[1.12] tracking-tight sm:text-3xl xl:text-4xl'>
+                {heading}
+              </h1>
+              <p className='mt-3 max-w-[34rem] text-sm leading-relaxed text-[#2b2a27] sm:text-base'>
+                {subheading}
+              </p>
+            </div>
           </div>
         </div>
         <div className='px-3 pb-3 sm:px-4 sm:pb-4'>
