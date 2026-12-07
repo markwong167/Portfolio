@@ -11,30 +11,24 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "../components/ui/sidebar";
-import * as sectionData from "../assets/sectionData/sectionData";
-import { Link, scroller } from "react-scroll";
-const sectionDataItems = [
-  sectionData.intro,
-  sectionData.greenParty,
-  sectionData.usChess,
-  sectionData.leago,
-  sectionData.builderLynx,
-  sectionData.aiFounded,
-].map((item) => ({
-  ...item,
-  url: `/#${item.id}`,
-  title: item.id === "intro" ? "Introduction" : item.title,
-}));
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Home } from "lucide-react";
+import { stonePages } from "../assets/sectionData/stonePages";
 
-const scrollTo = (id: string, offset: number) => {
-  scroller.scrollTo(id, {
-    duration: 800,
-    delay: 0,
-    smooth: "easeInOutQuart",
-    offset: offset,
-  });
-};
+// the home page (the Go board) plus one page per stone, in career order
+const items = [
+  { id: "intro", title: "Introduction", href: "/", icon: Home },
+  ...stonePages.map((p) => ({
+    id: p.slug,
+    title: p.name,
+    href: `/work/${p.slug}/`,
+    icon: p.icon,
+  })),
+];
+
 export const SideBarContainer = ({ sidebarOpen }: { sidebarOpen: boolean }) => {
+  const pathname = usePathname();
   return (
     <Sidebar variant='sidebar' collapsible='icon'>
       <SidebarContent>
@@ -44,17 +38,18 @@ export const SideBarContainer = ({ sidebarOpen }: { sidebarOpen: boolean }) => {
           </SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu className='gap-3 mt-4'>
-              {sectionDataItems.map((item) => (
-                <SidebarMenuItem key={item.id}>
-                  <SidebarMenuButton tooltip={item.title} asChild>
-                    <div className='cursor-pointer'>
+              {items.map((item) => {
+                const active =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname?.startsWith(item.href.replace(/\/$/, ""));
+                return (
+                  <SidebarMenuItem key={item.id}>
+                    <SidebarMenuButton tooltip={item.title} isActive={active} asChild>
                       <Link
-                        to={item.url}
-                        spy={true}
-                        smooth={true}
-                        offset={-100}
-                        onClick={() => scrollTo(item.id, -100)}
-                        className='flex gap-2 text-nowrap'
+                        href={item.href}
+                        aria-current={active ? "page" : undefined}
+                        className='flex gap-2 text-nowrap [&>svg]:size-6'
                       >
                         <item.icon
                           className={
@@ -65,10 +60,10 @@ export const SideBarContainer = ({ sidebarOpen }: { sidebarOpen: boolean }) => {
                         />
                         <span className='text-lg'>{item.title}</span>
                       </Link>
-                    </div>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

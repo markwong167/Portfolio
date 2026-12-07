@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   JosekiStep,
@@ -33,6 +34,13 @@ const NavButton = ({
     {children}
   </button>
 );
+
+/** Internal links navigate client-side; mailto and external links stay plain anchors. */
+const CtaLink = ({
+  href,
+  ...rest
+}: React.AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) =>
+  href.startsWith("/") ? <Link href={href} {...rest} /> : <a href={href} {...rest} />;
 
 /** The one big bubble under the board: the active step's write-up teaser. */
 export const JosekiBubble = ({ step, onPrev, onNext }: Props) => {
@@ -93,7 +101,7 @@ export const JosekiBubble = ({ step, onPrev, onNext }: Props) => {
 
         <div className='mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 sm:mt-auto sm:pt-3'>
           {step.cta && (
-            <a
+            <CtaLink
               href={step.cta.href}
               aria-label={step.cta.aria}
               className={`joseki-roll ${step.kind === "next" ? "joseki-roll--go" : ""}`}
@@ -102,7 +110,7 @@ export const JosekiBubble = ({ step, onPrev, onNext }: Props) => {
                 <span>{step.cta.label}</span>
                 <span>{step.cta.hoverLabel}</span>
               </span>
-            </a>
+            </CtaLink>
           )}
           {isAbout &&
             aboutLinks.map((l) => (

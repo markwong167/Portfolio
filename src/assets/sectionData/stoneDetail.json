@@ -1,0 +1,300 @@
+{
+  "seneca-polytechnic": {
+    "title": "Honours Bachelor of Technology, Software Development",
+    "meta": "Seneca Polytechnic · September 2025 – August 2027 (expected) · 3.9 GPA since returning",
+    "sections": [
+      {
+        "heading": "Why I went back",
+        "blocks": [
+          {
+            "p": "After my contract at Leago ended, the tech job market tightened. I reached out to people I trusted for advice, and a contact at RBC made a case I couldn't ignore: a bachelor's degree would open doors that experience alone wasn't opening."
+          },
+          {
+            "p": "After talking it through with others, I decided to go back, to deepen my skills and to get hands-on experience through co-op."
+          }
+        ]
+      },
+      {
+        "heading": "Capstone: CondoLedger",
+        "blocks": [
+          {
+            "p": "Seneca's capstone is a real build that spans multiple semesters. I lead a team of four: the idea is mine, and I'm the most experienced developer on the team. It picks up where CondoLogger left off, rebuilt on modern standards and infrastructure that can scale quickly and easily."
+          },
+          {
+            "p": "It started closer to construction, as a post-construction condo data system. After consulting former condo board presidents, we pivoted to what boards actually need: managing their building's assets."
+          },
+          {
+            "p": "CondoLedger tracks a condo's assets and the work done on them. The property manager submits repair requests, and a $5,000 threshold decides what happens next. Larger work, such as major repairs and capital investments, goes to a board vote, with roles for the chair, treasurer, secretary, and members. Emergency repairs can't wait for a vote, so they go ahead right away, the whole board is informed, and they sit at the top of the audit. Smaller work, such as routine maintenance, minor repairs, and petty cash from a float, stays with the property manager, but it's still tracked, with auditing coming next."
+          },
+          {
+            "p": "The stack: Next.js and TypeScript on the front end, styled with Tailwind and ShadCN; a Python FastAPI back end; a Neon database; a pnpm and Turborepo monorepo; deployed on Vercel."
+          }
+        ]
+      },
+      {
+        "heading": "Rethinking Too Good To Go",
+        "blocks": [
+          {
+            "p": "For my human-computer interaction course, my team studied Too Good To Go, the app for buying surplus food from stores and restaurants. We focused on one frustrating gap: people who sometimes can't complete a purchase and get their food within the pickup window."
+          },
+          {
+            "p": "Our redesign reworked how the app's mobile web menu works, putting its core purpose, buying surplus food, front and center. The path to a purchase became easier to find and easier to follow."
+          },
+          {
+            "p": "I emphasized these changes because of how much impact they deliver for how little effort. Having built and maintained front ends myself, I know they're the kind of change a junior developer could ship."
+          }
+        ]
+      }
+    ]
+  },
+  "seneca-college": {
+    "title": "Computer Programming and Analysis",
+    "meta": "Seneca College · Advanced Diploma · September 2015 – August 2018",
+    "sections": [
+      {
+        "heading": "Why programming",
+        "blocks": [
+          {
+            "p": "What I wanted from a career was the power to change things for the better, doing work that fit what I already loved."
+          },
+          {
+            "p": "I loved Go. I loved chess. Most of all I loved deep analysis: sitting with a hard problem, reading it out move by move, and finding the line that solves it. Programming was where all of that met, so I enrolled in Seneca's Computer Programming and Analysis program."
+          }
+        ]
+      },
+      {
+        "heading": "What I learned",
+        "blocks": [
+          {
+            "p": "The program gave me a solid base in programming fundamentals and a lot of time with data. I spent much of those three years on database design and SQL, learning how information is structured, stored, and moved through a business system."
+          },
+          {
+            "p": "Most of the coursework ran on the Microsoft stack. I built web applications with .NET and ASP.NET MVC 5, back before .NET had embraced front-end frameworks like React."
+          }
+        ]
+      },
+      {
+        "heading": "Going deep on data warehousing",
+        "blocks": [
+          {
+            "p": "The project I got the most out of was a data warehouse I built on Microsoft SQL Server and Microsoft Business Intelligence. I took the data from a mock point-of-sale system and modelled it as a star schema, separating the transactions from the dimensions used to slice them, so the data could answer business questions instead of just storing them."
+          }
+        ]
+      },
+      {
+        "heading": "The people who shaped it",
+        "blocks": [
+          {
+            "p": "Three professors stood out. Patrick Crawford taught me the basics of HTML, CSS, and JavaScript, and he was relaxed and easy to learn from. Ron Tarr taught me data warehousing, and Nebojša \"Čonta\" Čonkić taught me database administration. To his students he was Professor Čonta; to a generation of Yugoslav music fans, he's the lead singer of the punk band Pekinška Patka."
+          },
+          {
+            "p": "After graduation, finding work pulled me into web development, so I never went as deep into databases as Ron and Čonta prepared me to. Patrick's classes turned out to be the foundation for most of what I've built since."
+          }
+        ]
+      },
+      {
+        "heading": "Outside the classroom",
+        "blocks": [
+          {
+            "p": "I spent a lot of my student years at hackathons, where the goal is a working demo, not a perfect architecture:"
+          },
+          {
+            "ul": [
+              "**Hacking Health:** Here for You, an iPhone app that lets support workers raise an alarm when they're in danger.",
+              "**Fishackathon:** a barebones demo for tracking rogue fishing operations.",
+              "**BlockHack (Bitcoin Bay):** a proof-of-concept point-of-sale system for pizza party logistics.",
+              "**Hackathon of Useless Things:** a working rain-detecting poncho. I built its web UI."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "What it set me up for",
+        "blocks": [
+          {
+            "p": "Seneca taught me how enterprise systems are put together: layered, structured, and built to last. Hackathons gave me a taste of building fast. What I still had to learn was how to get scrappy for real: start from a blank folder and ship something a paying client depends on."
+          },
+          {
+            "p": "I learned that part next, on my first paid project."
+          }
+        ]
+      }
+    ]
+  },
+  "green-party-of-ontario": {
+    "title": "Green Party of Ontario — Canopy",
+    "meta": "Software Developer Co-op · Toronto · May – August 2026 · WordPress Multisite, PHP, TypeScript, HTML, CSS, Tailwind CSS",
+    "sections": [
+      {
+        "heading": "The project",
+        "blocks": [
+          {
+            "p": "The Green Party of Ontario's constituency associations and candidate campaigns each need a website. Canopy brings them all under one WordPress multisite: one network, one deployment pipeline, centrally managed, built on shared themes. I reported to the Director of Technology and worked alongside a platform engineer and a product manager to bring it to a platform-ready state."
+          }
+        ]
+      },
+      {
+        "heading": "Designing it",
+        "blocks": [
+          {
+            "p": "The Director of Technology wrote Canopy's overall design doc. From there, I set up everything that didn't need a platform engineer, starting with the Phase 1 technical design and the architecture decision records (ADRs) that define how every affiliated site is built. Three decisions shaped everything else:"
+          },
+          {
+            "ul": [
+              "**A hybrid theme, with blocks in a plugin.** WordPress's newer full-site editing was still maturing and struggled with complex multisite layouts. So Canopy uses classic PHP templates for layout and routing, while constituency associations edit content in the block editor with custom blocks. Those blocks live in their own plugin, not the theme, so they stay portable, testable on their own, and ready to grow into a shared block library.",
+              "**One Stripe account for the whole party.** Giving every constituency association its own connected Stripe account would have meant a separate account, onboarding flow, and payout setup for each one. Since funds route through the party, Canopy uses a single central account and attributes each donation to the right riding in the application layer.",
+              "**A real domain for every riding.** Subdirectories like gpo.ca/guelph would have been simpler, but they make for a weak local identity. Each riding gets its own subdomain or custom domain instead, with security certificates provisioned automatically."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "Building it",
+        "blocks": [
+          {
+            "p": "I built the core theme and front end in PHP, TypeScript, HTML, and CSS, along with reusable content sections like Donate, News Releases, and Contact. The plan is for a new site to be provisioned from a simple form, arrive with the GPO theme and Canopy's blocks already in place, and let a campaign assemble a full site from those sections without writing code."
+          }
+        ]
+      },
+      {
+        "heading": "Campaign operations",
+        "blocks": [
+          {
+            "p": "Alongside Canopy, I worked on the party's live web presence:"
+          },
+          {
+            "ul": [
+              "When a by-election was called in Hamilton East—Stoney Creek, I restored and redeployed a previous campaign's WordPress site for our candidate, and had it back online in under a day.",
+              "I ran the party's initial data migration from GVote to Qomon, moving constituent records onto the platform the party now runs on.",
+              "I contributed fixes directly to gpo.ca, the party's main site.",
+              "WordPress and PHP are frequent targets. During my co-op, we caught threats against our systems and responded quickly. And when PHP2Shell, the critical PHP vulnerabilities disclosed in October 2026, started taking sites offline worldwide, I spotted the exploit and flagged it to my manager right away."
+            ]
+          }
+        ]
+      },
+      {
+        "heading": "The hard part",
+        "blocks": [
+          {
+            "p": "Platform engineering wasn't my background, but working alongside our platform engineer meant learning enough of it to design around it. The most technically demanding work was understanding the existing systems well enough to change them safely, and researching what industry standard looks like for a WordPress multisite at this scale before committing it to a design doc."
+          }
+        ]
+      }
+    ]
+  },
+  "aifounded": {
+    "title": "AIFounded — Basketball Terminal",
+    "meta": "Full Stack Developer · Toronto · October 2019 – October 2020 · React, Plotly, Firebase, Python, webpack",
+    "sections": [
+      {
+        "heading": "The project",
+        "blocks": [
+          {
+            "p": "AIFounded was building a basketball analytics terminal: a web app for digging into the numbers behind the game. The founder and a colleague handled the research side. My job was the app itself, which I built in React from scratch. The team grew to four people while I was there."
+          },
+          {
+            "p": "I built it with fantasy basketball players in mind, because I'm one. I love playing fantasy with my friends, and I wanted the tool I'd want to use."
+          }
+        ]
+      },
+      {
+        "heading": "What I built",
+        "blocks": [
+          {
+            "p": "Most of my work was on the stats themselves: plotting each stat season by season, and showing the league leaders for each one. I also wrote the Python that fed the app, pulling game data through a third-party stats library and formatting it myself."
+          },
+          {
+            "p": "Before I left, I laid the groundwork for live game updates so the next developer could build on it. And I made sure the whole thing looked good on every screen, from phones to wide monitors. That one was a personal fixation."
+          }
+        ]
+      },
+      {
+        "heading": "Moving the data out of the browser",
+        "blocks": [
+          {
+            "p": "The app started with all of its data in one massive JSON file shipped with the front end. There was no API and no database, so every visitor downloaded everything up front, and the first load took 6 to 10 seconds."
+          },
+          {
+            "p": "I made the case to my boss for moving the data into Firebase's database and Cloud Storage. After the switch, the first load dropped to about half a second, and every load after that got around five times faster."
+          }
+        ]
+      },
+      {
+        "heading": "The hard part",
+        "blocks": [
+          {
+            "p": "The trickiest work was shaping the stats to fit Plotly. Getting raw season data into exactly the structure the charts expected took more care than drawing the charts."
+          }
+        ]
+      },
+      {
+        "heading": "Looking back",
+        "blocks": [
+          {
+            "p": "React hooks had only just arrived, and we were still writing class components, which meant a lot of prop drilling. Years later at Leago, I'd write my team's standard for data hooks, so I've now seen that problem from both ends."
+          }
+        ]
+      }
+    ]
+  },
+  "condologger": {
+    "title": "CondoLogger — History Tracking Software",
+    "meta": "Freelance · June – September 2019 · React, Firebase, MUI, Firebase Hosting",
+    "sections": [
+      {
+        "heading": "The client",
+        "blocks": [
+          {
+            "p": "Moti Flaster, president of the board of the condominium corporation YCC 74, posted the project on Seneca's job board, and it became my first paid work as a developer. Two groups would use the app: the property manager, logging work day to day, and the condo board, auditing that record."
+          }
+        ]
+      },
+      {
+        "heading": "The problem",
+        "blocks": [
+          {
+            "p": "The board wanted a history of every repair done on the building's assets, one it could trust when reviewing spending. A first version already existed, but it was unstable and the source code was never handed over. With nothing to fix, the only option was a full rewrite."
+          }
+        ]
+      },
+      {
+        "heading": "What I built",
+        "blocks": [
+          {
+            "p": "CondoLogger is a read and write only log. The property manager adds an entry for each piece of work: the asset, the cost, the date and time, the vendor, who logged it, notes, and photos. The board can read the full history. Nobody can edit or delete an entry from the app, so the record only grows."
+          },
+          {
+            "p": "Access was by allowlist: only approved accounts could sign in. I built it in React and Firebase, hosted it on Firebase Hosting, and used MUI to replace an interface that looked straight out of the early 2000s."
+          }
+        ]
+      },
+      {
+        "heading": "Learning on the job",
+        "blocks": [
+          {
+            "p": "I didn't know React or Firebase when I took the project. I learned both that summer from whatever I could find: documentation, tutorials, forums, and a lot of trial and error. That summer is where I learned to be scrappy."
+          }
+        ]
+      },
+      {
+        "heading": "After launch",
+        "blocks": [
+          {
+            "p": "The property manager and board put it into use, and about six months later they brought me back to fix an issue. It was a small app, but it was the first time someone relied on something I built."
+          }
+        ]
+      },
+      {
+        "heading": "What I'd do differently",
+        "blocks": [
+          {
+            "p": "The read and write only rule lived in the interface. Anyone with access to the Firebase console could still change the data. Today I'd enforce it at the database level with security rules, so the history couldn't be rewritten without a trace, and I'd add automatic flags for unusual patterns, like the same asset being repaired over and over."
+          },
+          {
+            "p": "Years later, I'm revisiting the idea in my Seneca capstone, this time with a talented team behind it and the experience I didn't have back then."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -60,10 +60,10 @@ export const heading = "My life is like a game of Go";
 export const subheading =
   "Over the years I’ve worked on my skills and on how I work with people, the same way I work on my Go. At every step I reflect, try to see things from the other person’s side, and ask what would serve them best.";
 
-const writeUp = (name: string, anchor: string) => ({
+const writeUp = (name: string, slug: string) => ({
   label: "Read more",
   hoverLabel: "Open write-up →",
-  href: `#${anchor}`,
+  href: `/work/${slug}/`,
   aria: `Read the full write-up: ${name}`,
 });
 
@@ -127,7 +127,7 @@ export const steps: JosekiStep[] = [
     blurb:
       "I built a basketball analytics web app from scratch in React, plotting season stats and league leaders. Moving its data into Firebase cut the first load from 6–10 seconds to about half a second.",
     logo: "AF",
-    cta: writeUp("AIFounded", sectionData.aiFounded.id),
+    cta: writeUp("AIFounded", "aifounded"),
   },
   {
     id: 4,
@@ -143,7 +143,7 @@ export const steps: JosekiStep[] = [
     // interim copy from the current site until the new blurb is written
     blurb: sectionData.builderLynx.role ?? BLURB_PLACEHOLDER,
     logo: "BL",
-    cta: writeUp("Builder Lynx", sectionData.builderLynx.id),
+    cta: writeUp("Builder Lynx", "builder-lynx"),
   },
   {
     id: 5,
@@ -159,7 +159,7 @@ export const steps: JosekiStep[] = [
     // interim copy from the current site until the new blurb is written
     blurb: sectionData.leago.role ?? BLURB_PLACEHOLDER,
     logo: "LG",
-    cta: writeUp("Leago", sectionData.leago.id),
+    cta: writeUp("Leago", "leago"),
   },
   {
     id: 6,
@@ -191,7 +191,7 @@ export const steps: JosekiStep[] = [
     blurb:
       "Ontario’s provincial Green Party. I set up Canopy, a WordPress multisite that brings constituency association and campaign sites under one centrally managed system, and handled everything outside platform engineering: the Phase 1 technical design and architecture decision records, the core theme, and the reusable sections that let campaigns assemble a full site without writing code.",
     logo: "GP",
-    cta: writeUp("Green Party of Ontario", sectionData.greenParty.id),
+    cta: writeUp("Green Party of Ontario", "green-party-of-ontario"),
   },
   {
     id: 8,
