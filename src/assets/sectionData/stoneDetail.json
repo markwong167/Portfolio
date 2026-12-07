@@ -296,5 +296,142 @@
         ]
       }
     ]
+  },
+  "leago": {
+    "title": "Leago — US Chess Ratings Platform & Leago.gg",
+    "meta": "Full Stack Developer (Front End Focus) · Hamilton · August 2024 – January 2025 · React, TypeScript, TanStack Query, ShadCN, .NET (C#)",
+    "sections": [
+      {
+        "heading": "Where it started",
+        "blocks": [
+          {
+            "p": "Leago's founder had built the software that ran the Canadian Go Association. Over the years it aged, and its rating system, designed long ago, had become unfair to players. Rather than keep patching it, he started fresh: a new platform with a modern rating system built on Glicko-2."
+          },
+          {
+            "p": "I came to it through Go. After graduating from Seneca in 2018, I volunteered to maintain the Canadian Go Association's software, with Leago's founder as my manager and mentor. When Leago got going, I went to him for career advice. A few months later, Leago landed a contract with US Chess, and they brought me on."
+          }
+        ]
+      },
+      {
+        "heading": "My role",
+        "blocks": [
+          {
+            "p": "I split my time roughly 60/40 between Leago.gg and the US Chess platform, but I wasn't confined to one area. I was assigned all over the front end, wherever a change would have the most impact, and I worked as the bridge between the back end and UX/UI design."
+          },
+          {
+            "p": "On Leago.gg, which serves more than 10,000 members, that meant owning the Clubs section, where the hardest part was working out what had been built, what hadn't, and what was only a template. It meant leading the move of our forms from MUI to ShadCN and custom components, which cut about 300KB from the bundle. And when something I needed didn't exist on the .NET back end yet, such as address handling, I went in and built it."
+          }
+        ]
+      },
+      {
+        "heading": "US Chess",
+        "blocks": [
+          {
+            "p": "US Chess partnered with Leago to replace its decades-old, disconnected ratings systems with one platform. Tournament directors upload and manage their tournaments there, and players and parents check ratings and top player lists. Building it was a team effort; my part was the forms, tables, and hooks behind it, especially tournament submission."
+          }
+        ]
+      },
+      {
+        "heading": "The demo",
+        "blocks": [
+          {
+            "p": "Shortly before a major demo for US Chess, a late design change landed on the tournament-creation flow. It was meant to add deliberate friction to an important step, but when I tested it, I couldn't get past that step at all, and it was one US Chess would hit immediately when creating a new tournament."
+          },
+          {
+            "p": "I sent the designer screenshots, asked about his vision for that section, and proposed a fix. He gave great insight into the direction he wanted, and I built a version that kept his intent and worked. It was fixed before the deadline, and Leago's founder later told us the client was very impressed with the demo."
+          }
+        ]
+      },
+      {
+        "heading": "A standard for data hooks",
+        "blocks": [
+          {
+            "p": "Our data-fetching hooks worked, but they were written in several different styles, mostly hand-rolled. We wanted to use TanStack Query properly, with mutations, debouncing, and consistent cache updates. I wrote the standard pattern for our create and update hooks, and the team adopted it everywhere."
+          }
+        ]
+      },
+      {
+        "heading": "Where it is now",
+        "blocks": [
+          {
+            "p": "The US Chess platform launched after my contract ended. It's live at [ratings.uschess.org](https://ratings.uschess.org)."
+          }
+        ]
+      }
+    ]
+  },
+  "builder-lynx": {
+    "title": "Builder Lynx — Digital Sales Office",
+    "meta": "React Developer · Toronto · October 2020 – May 2023 · React, TypeScript, Redux, web sockets, Node.js, webpack, SketchFab",
+    "sections": [
+      {
+        "heading": "The product",
+        "blocks": [
+          {
+            "p": "Builder Lynx made a CRM for home builders. The Digital Sales Office (DSO) was its front end for home buyers: the app where buyers choose and purchase a new home, whether a lot in a subdivision or a unit in a condo. Buyers could use it on their own, or a realtor could walk them through it remotely, which mattered during the COVID lockdowns."
+          },
+          {
+            "p": "On a small team, I led the DSO's development and reported directly to the CEO. Over my time there, it ran on more than 200 home builder projects, for builders including DeSantis Homes, Regal Homes, and Brookfield."
+          }
+        ]
+      },
+      {
+        "heading": "From click to signed contract",
+        "blocks": [
+          {
+            "p": "I built the whole purchase flow. A buyer clicks a unit, sees its details, and opens an Agreement of Purchase and Sale. Returning buyers' details fill in automatically, and so do their lawyer's. They choose upgrades for the unit, preview the contract, sign it by hand on screen, and see the signed copy right away. In a remote session, the buyer scans a QR code on the realtor's screen and signs on their own phone. Compared with a paper agreement, completing one took roughly 70% less time. Validation blocks signing until everything required is filled in correctly."
+          },
+          {
+            "p": "The tricky part was the data. The back end sent contract information in one shape, the screen needed it in another, and the back end expected a third shape in return. The back end wasn't mine to change, so I built the translation layer in the front end and made it reliable enough for real contracts."
+          }
+        ]
+      },
+      {
+        "heading": "No unit sold twice",
+        "blocks": [
+          {
+            "p": "Launch days are high pressure: many buyers and realtors going after the same units at once. I built real-time sync over web sockets so that two people could never edit the same contract and a unit could never be sold twice. If someone opened a unit that was mid-signing, it showed as busy."
+          }
+        ]
+      },
+      {
+        "heading": "Maps, floor plans, and 3D",
+        "blocks": [
+          {
+            "p": "Buyers browsed an interactive site map they could zoom, pan, and pinch on any device: an image of the development overlaid with clickable SVG shapes, each one coloured by its sale status. Floor plans lived in their own tab."
+          },
+          {
+            "p": "For some projects, an outside studio built 3D models of the buildings in SketchFab. I integrated them into the app and checked them against the builder's plans. On one project, the first-floor units were laid out counterclockwise while every other floor ran clockwise. I caught where the model didn't match and flagged it to the builder's project manager before buyers saw it."
+          }
+        ]
+      },
+      {
+        "heading": "Performance and modernization",
+        "blocks": [
+          {
+            "p": "The app was served by a small Node.js server. webpack's own compression wasn't doing enough, so I brought in a third-party compression library, which cut initial load time by roughly 30%."
+          },
+          {
+            "p": "I also moved the codebase from JavaScript to TypeScript and modernized its Redux setup. With more than 200 project instances already live, a big-bang rewrite wasn't an option, so I migrated it file by file alongside regular work."
+          }
+        ]
+      },
+      {
+        "heading": "Launch weekend",
+        "blocks": [
+          {
+            "p": "One week, with the CEO away, a client decided they wanted to open on Monday, and sent over a list of changes they wanted first. I reviewed it and gave them an honest estimate of what could be done in the time. Over the weekend, I delivered the first two major changes in full and worked out a compromise on the third that satisfied the client. It earned me a lot of kudos."
+          }
+        ]
+      },
+      {
+        "heading": "What it taught me",
+        "blocks": [
+          {
+            "p": "Owning the front end of a product that real buyers signed real contracts on, across more than 200 projects, taught me to build for reliability first. Working against a back end I couldn't change taught me to make the front end defensive: to expect messy data and translate it carefully."
+          }
+        ]
+      }
+    ]
   }
 }

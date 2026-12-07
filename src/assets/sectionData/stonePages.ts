@@ -12,8 +12,7 @@ import {
 } from "lucide-react";
 
 // One page per stone. `stepId` ties a page to its stone on the Go board
-// (see joseki.ts). The copy for stones 1, 2, 3, 6 and 7 is the written-up
-// detail copy; stones 4 and 5 still use the text from the previous site.
+// (see joseki.ts). All copy comes from the written-up detail pages (stoneDetail.json).
 
 export type Block = { p: string } | { ul: string[] };
 
@@ -89,46 +88,35 @@ export const stonePages: StonePage[] = [
     links: sectionData.aiFounded.links.map(link),
   },
   {
-    // interim copy from the previous site until the new write-up is posted
     slug: "builder-lynx",
     stepId: 4,
     name: "Builder Lynx",
     icon: Building2,
-    title: sectionData.builderLynx.title,
-    meta: `${sectionData.builderLynx.jobTitle} · ${sectionData.builderLynx.tags.join(", ")}`,
+    ...fromDetail("builder-lynx"),
     image: sectionData.builderLynx.image,
     imageAlt: "Builder Lynx",
     links: sectionData.builderLynx.links.map(link),
-    sections: [
-      { heading: "The project", blocks: [{ p: sectionData.builderLynx.description }] },
-      { heading: "What I built", blocks: [{ p: sectionData.builderLynx.role }] },
-    ],
   },
   {
-    // interim copy from the previous site until the new write-up is posted
     slug: "leago",
     stepId: 5,
     name: "Leago",
     icon: Swords,
-    title: sectionData.leago.title,
-    meta: `${sectionData.leago.jobTitle} · ${sectionData.leago.tags.join(", ")}`,
+    ...fromDetail("leago"),
     image: sectionData.leago.image,
-    imageAlt: "Leago",
+    imageAlt: "Leago.gg",
     links: sectionData.leago.links.map(link),
-    sections: [
-      { heading: "The platform", blocks: [{ p: sectionData.leago.description }] },
-      { heading: "What I did", blocks: [{ p: sectionData.leago.role }] },
-      {
-        heading: sectionData.usChess.title,
-        blocks: [
-          { p: sectionData.usChess.description },
-          { p: sectionData.usChess.role },
-        ],
-        image: sectionData.usChess.image,
-        imageAlt: "US Chess Ratings",
-        links: sectionData.usChess.links.map(link),
-      },
-    ],
+    // the US Chess section shows the platform and links to it
+    sections: detail["leago"].sections.map((sec) =>
+      sec.heading === "US Chess"
+        ? {
+            ...sec,
+            image: sectionData.usChess.image,
+            imageAlt: "The US Chess ratings platform",
+            links: sectionData.usChess.links.map(link),
+          }
+        : sec
+    ),
   },
   {
     slug: "seneca-polytechnic",

@@ -46,8 +46,6 @@ export type JosekiStep = {
   cta?: { label: string; hoverLabel: string; href: string; aria: string };
 };
 
-const BLURB_PLACEHOLDER = "[Short blurb — what you built or learned in this step.]";
-
 const intro = sectionData.intro;
 
 export const aboutLinks = (intro.links ?? []).map((l) => ({
@@ -136,12 +134,12 @@ export const steps: JosekiStep[] = [
     v: 3,
     tone: "black",
     name: "Builder Lynx",
-    role: "React Developer · 2020–2023",
-    roleShort: "React Developer · 2020–2023",
+    role: "Digital Sales Office · React Developer · Oct 2020 – May 2023",
+    roleShort: "React Developer · Oct 2020 – May 2023",
     date: "2020–2023",
     stepLabel: "Move 4 of 7",
-    // interim copy from the current site until the new blurb is written
-    blurb: sectionData.builderLynx.role ?? BLURB_PLACEHOLDER,
+    blurb:
+      "I led development of the Digital Sales Office, where home buyers pick a unit, choose upgrades, and sign their Agreement of Purchase and Sale, on their own or with a realtor connecting remotely. It ran on more than 200 home builder projects, with real-time sync so no unit could ever be sold twice.",
     logo: "BL",
     cta: writeUp("Builder Lynx", "builder-lynx"),
   },
@@ -152,12 +150,12 @@ export const steps: JosekiStep[] = [
     v: 4,
     tone: "white",
     name: "Leago",
-    role: "Full Stack Developer · 2024–2025",
-    roleShort: "Full Stack Developer · 2024–2025",
+    role: "US Chess Ratings Platform & Leago.gg · Full Stack Developer (Front End Focus) · Aug 2024 – Jan 2025",
+    roleShort: "Full Stack Developer · Aug 2024 – Jan 2025",
     date: "2024–2025",
     stepLabel: "Move 5 of 7",
-    // interim copy from the current site until the new blurb is written
-    blurb: sectionData.leago.role ?? BLURB_PLACEHOLDER,
+    blurb:
+      "I worked across the front end of Leago.gg and the new US Chess ratings platform, sent wherever a change would have the most impact, and served as the bridge between the back end and UX/UI design. I wrote the team’s standard for data hooks and fixed a critical bug just before a major US Chess demo.",
     logo: "LG",
     cta: writeUp("Leago", "leago"),
   },

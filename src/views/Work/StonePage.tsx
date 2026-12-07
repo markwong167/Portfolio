@@ -10,16 +10,29 @@ import {
   stonePages,
 } from "../../assets/sectionData/stonePages";
 
-/** Renders **bold** inside a line of copy. */
+/** Renders **bold** and [text](url) inside a line of copy. */
 const Inline = ({ text }: { text: string }) => (
   <>
-    {text.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
-      part.startsWith("**") && part.endsWith("**") ? (
-        <strong key={i}>{part.slice(2, -2)}</strong>
-      ) : (
-        <React.Fragment key={i}>{part}</React.Fragment>
-      )
-    )}
+    {text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return <strong key={i}>{part.slice(2, -2)}</strong>;
+      }
+      const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (link) {
+        return (
+          <a
+            key={i}
+            href={link[2]}
+            target='_blank'
+            rel='noreferrer noopener'
+            className='text-secondary underline underline-offset-2 hover:text-secondary-foreground'
+          >
+            {link[1]}
+          </a>
+        );
+      }
+      return <React.Fragment key={i}>{part}</React.Fragment>;
+    })}
   </>
 );
 
