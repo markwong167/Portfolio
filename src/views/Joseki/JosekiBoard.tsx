@@ -25,7 +25,7 @@ export const accentFor = (step: number) => (step === 8 ? GO_GREEN : GO_BLUE);
 export const toneClasses: Record<Tone, string> = {
   black: "bg-[#1f1f1f] text-white border-solid border-[#1f1f1f]",
   white: "bg-white text-[#1f1f1f] border-solid border-[#1f1f1f]",
-  ghost: "bg-[#15803d]/30 text-[#14532d] border-dashed border-[#15803d]",
+  ghost: "bg-[#15803d]/30 text-[#14532d] border-solid border-[#15803d]/50",
 };
 
 /** Glossy stones for the board, like a Go viewer. */
@@ -42,7 +42,25 @@ const stoneSurface: Record<Tone, React.CSSProperties> = {
   ghost: {
     background: "rgba(21,128,61,.3)",
     color: "#14532d",
-    border: "2px dashed #15803d",
+    border: "2px solid rgba(21,128,61,.5)",
+  },
+};
+
+/**
+ * Stones that come after the step being shown are not on the board yet, so they
+ * are drawn as faint "ghost" stones with a soft solid outline, like a move still to be played.
+ * (The green ghost stone is the reader's company and keeps its own look.)
+ */
+const unplayedSurface: Record<"black" | "white", React.CSSProperties> = {
+  black: {
+    background: "rgba(31,31,31,.26)",
+    color: "#1f1f1f",
+    border: "2px solid rgba(31,31,31,.3)",
+  },
+  white: {
+    background: "rgba(255,255,255,.38)",
+    color: "#1f1f1f",
+    border: "2px solid rgba(31,31,31,.26)",
   },
 };
 
@@ -185,11 +203,13 @@ export const JosekiBoard = ({ active, pinned, onPreview, onPin }: Props) => {
         .map((s) => {
           const { x, y } = stagePoint(s.u!, s.v!);
           const on = active === s.id;
+          // steps 1-7 are played once the shown step reaches them; the next move (8) is always a ghost
+          const unplayed = s.kind === "step" && s.id > active;
           return (
             <button
               key={s.id}
               type='button'
-              aria-label={`Move ${s.id}: ${s.name}. Previews it below; press to pin.`}
+              aria-label={`Move ${s.id}: ${s.name}${unplayed ? " (not played yet at the shown step)" : ""}. Previews it below; press to pin.`}
               aria-pressed={pinned === s.id}
               onMouseEnter={() => onPreview(s.id)}
               onMouseLeave={() => onPreview(null)}
@@ -199,10 +219,10 @@ export const JosekiBoard = ({ active, pinned, onPreview, onPin }: Props) => {
               className='absolute rounded-full font-bold outline-none transition-shadow duration-150 focus-visible:outline focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[#1d4ed8]'
               style={{
                 ...stoneBox(x, y),
-                ...stoneSurface[s.tone],
+                ...(unplayed ? unplayedSurface[s.tone as "black" | "white"] : stoneSurface[s.tone]),
                 fontSize: "clamp(15px, 6cqw, 30px)",
                 lineHeight: 1,
-                boxShadow: ring(on, accent),
+                boxShadow: unplayed ? "none" : ring(on, accent),
                 zIndex: on ? 7 : 4,
               }}
             >
